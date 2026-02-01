@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zee, Be My Valentine ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        max-width: 400px;
+        z-index: 10;
+      }
+
+      h1 {
+        color: #ff4d6d;
+        margin-bottom: 5px;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-weight: normal;
+        color: #444;
+      }
+
+      .buttons {
+        position: relative;
+        height: 150px;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 14px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.2s ease;
+      }
+
+      #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      #noBtn {
+        background: #eee;
+        color: #555;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .love {
+        font-size: 42px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      /* Confirmation overlay */
+      .confirm {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+      }
+
+      .confirm-box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .confirm-box h3 {
+        margin-top: 0;
+        color: #ff4d6d;
+      }
+
+      .confirm-box button {
+        position: static;
+        margin: 10px;
+      }
+
+      /* Falling hearts */
+      .heart {
+        position: fixed;
+        top: -20px;
+        font-size: 20px;
+        animation: fall linear forwards;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>Zee 💕</h1>
+      <h2>Will you be my Valentine?</h2>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😏</button>
+      </div>
+
+      <div class="love" id="loveMsg">😍💘 I LOVE YOU 💘😍</div>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div class="confirm" id="confirmBox">
+      <div class="confirm-box">
+        <h3>😏 Lol… are you sure?</h3>
+        <button id="confirmYes">Yes, obviously jou vet kop 💖</button>
+      </div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const loveMsg = document.getElementById("loveMsg");
+      const confirmBox = document.getElementById("confirmBox");
+      const confirmYes = document.getElementById("confirmYes");
+
+      let dodgeCount = 0;
+
+      function moveNoButton() {
+        dodgeCount++;
+
+        let x, y;
+
+        if (dodgeCount <= 3) {
+          x = noBtn.offsetLeft + (Math.random() * 80 - 40);
+          y = noBtn.offsetTop + (Math.random() * 40 - 20);
+        } else {
+          x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+          y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        }
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+
+      // Dodge NO
+      noBtn.addEventListener("mouseover", moveNoButton);
+      noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+      });
+
+      // YES triggers confirmation
+      yesBtn.addEventListener("click", () => {
+        confirmBox.style.display = "flex";
+      });
+
+      // Confirm YES
+      confirmYes.addEventListener("click", () => {
+        confirmBox.style.display = "none";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        loveMsg.style.display = "block";
+
+        setTimeout(() => {
+          const msg = document.createElement("div");
+          msg.style.marginTop = "15px";
+          msg.style.fontSize = "18px";
+          msg.style.color = "#555";
+
+          if (dodgeCount > 0) {
+            msg.innerHTML =
+              "😂 So why were you trying <b>SO hard</b> to click <b>No</b>?";
+          } else {
+            msg.innerHTML =
+              "😌 Knew it. That was the right answer, Zee from PE.";
+          }
+
+          document.querySelector(".card").appendChild(msg);
+        }, 1500);
+      });
+
+      // Falling hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
